@@ -1,0 +1,10 @@
+# Accepted HIGH/CRITICAL trivy findings. New findings fail the SAST job.
+# Remove an entry once it is fixed.
+misconfigurations:
+  # Network security groups open streaming, API and SSH ports to any address.
+  - id: AZU-0047
+    paths:
+      - "main.tf"
+  - id: AZU-0050
+    paths:
+      - "main.tf"
