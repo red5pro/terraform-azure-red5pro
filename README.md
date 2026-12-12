@@ -566,6 +566,13 @@ output "module_output" {
 > - WebRTC broadcast does not work in WEB browsers without an HTTPS (SSL) certificate.
 > - To activate HTTPS/SSL, you need to add a DNS A record for the public IP address of your Red5 Pro server or Stream Manager 2.0.
 
+## Instance metadata protection
+
+- The Stream Manager installs `red5-block-imds.service`. It adds a `DOCKER-USER` iptables rule that drops container traffic to `169.254.169.254:80`, so the Stream Manager containers cannot reach the Azure Instance Metadata Service. Metadata access from the host itself and the Azure platform address `168.63.129.16` (DNS, wire server) are not affected. `sm.service` does not start without this rule.
+- In `autoscale`, the Stream Manager image carries the unit, so every scale set instance gets the rule at boot.
+- Azure has no setting to turn off the metadata endpoint on a VM.
+- Existing deployments: the rule applies only to Stream Managers created by a new deployment.
+
 ## Red5 AI Skills
 
 Use the **Red5 AI skills** to help your AI coding assistant build real-time video applications with Red5 Pro and Red5 Cloud, with guidance grounded in Red5 documentation. [Download the skill from GitHub](https://github.com/red5pro/red5pro-skills) or install it by running `npx red5pro-skills` in your terminal.
